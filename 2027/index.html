@@ -119,6 +119,8 @@
   #share p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
   footer { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding-top: 18px; line-height: 1.7; }
   body:has(#intro.on) .brand, body:has(#quiz.on) .brand, body:has(#intro.on) .f-src, body:has(#quiz.on) .f-src { display: none; }
+  .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); background: var(--ink); color: var(--card); font-size: 14px; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 9; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -154,7 +156,10 @@
       <button class="btn ghost" id="another">再送我一個</button>
       <button class="btn" id="makecard">存成限動圖</button>
     </div>
-    <button class="btn ghost" id="again">重新測一次</button>
+    <div class="row">
+      <button class="btn ghost" id="sharebtn">分享給朋友</button>
+      <button class="btn ghost" id="again">重新測一次</button>
+    </div>
     <div class="follow">每天一句法語陪你<br>追蹤 <a href="https://www.instagram.com/fgs_ig/" target="_blank" rel="noopener">@fgs_ig</a></div>
   </section>
 
@@ -166,6 +171,7 @@
 
   <footer><span class="f-src">法語出自《星雲大師全集》，點出處可看原文<br>佛光山寺 © </span>本測驗僅供自我覺察，不是占卜</footer>
 </main>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // 6 種狀態：每句都出自《星雲大師全集》，與 IG 已發布的法語相同（逐字核對過），note 是小編的話
@@ -373,8 +379,10 @@ function finish() {
 // 「《星雲日記4》p068 如何自處」→「《星雲日記4》p068〈如何自處〉」
 function fmtSrc(s) { return s.replace(/(生活應用篇|宗門思想篇) /, " ").replace(/ (\S+)$/, "〈$1〉"); }
 
+const SAVE_KEY = "fayu2027";
 function renderResult() {
   const r = RESULTS[state], q = r.quotes[qi];
+  try { sessionStorage.setItem(SAVE_KEY, JSON.stringify({ state, qi, firstQi })); } catch (e) {}
   $("rtitle").textContent = `「${q.k}」`;
   $("rtag").textContent = qi === firstQi ? "你的 2027 關鍵字" : "再送你一個";
   $("qbody").innerHTML = q.t.split("\n").map((line) =>
@@ -505,7 +513,32 @@ async function makeCard() {
 $("start").onclick = () => { answers = []; step = 0; renderQuestion(); show("quiz"); };
 $("back").onclick = () => { if (step > 0) { step--; renderQuestion(); } };
 $("another").onclick = () => { qi = (qi + 1) % 3; renderResult(); };
-$("again").onclick = () => show("intro");
+$("again").onclick = () => { try { sessionStorage.removeItem(SAVE_KEY); } catch (e) {} show("intro"); };
+
+// 分享給朋友：手機有分享選單就用分享選單，沒有就複製文字＋連結
+const SHARE_URL = "https://chihshen66.github.io/fgs-fayu/2027/";
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("on"), 2200);
+}
+$("sharebtn").onclick = async () => {
+  const q = RESULTS[state].quotes[qi];
+  const text = `我的 2027 關鍵字是「${q.k}」，你的呢？`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "2027 年，送給自己的一句話", text, url: SHARE_URL }); } catch (e) {}
+    return;
+  }
+  const all = `${text}\n${SHARE_URL}`;
+  try { await navigator.clipboard.writeText(all); toast("已複製，貼給朋友吧"); }
+  catch (e) { window.prompt("複製下面這段，貼給朋友：", all); }
+};
+
+// 分享或切換 App 回來時頁面若重新載入，直接回到剛才的結果（只存在這個分頁，關掉就沒了）
+try {
+  const saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null");
+  if (saved && RESULTS[saved.state]) { ({ state, qi, firstQi } = saved); renderResult(); show("result"); }
+} catch (e) {}
 $("makecard").onclick = makeCard;
 $("backresult").onclick = () => show("result");
 </script>

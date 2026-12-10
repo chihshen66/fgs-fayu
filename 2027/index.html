@@ -123,6 +123,13 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .igbtn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: var(--gold); color: var(--card); font-size: 15.5px; }
   .igbtn svg { width: 20px; height: 20px; flex: none; }
+  .minis { display: flex; justify-content: center; gap: 2px; margin-top: -4px; }
+  .mini { appearance: none; background: none; border: 0; font: inherit; font-size: 13.5px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+  .mini:active { background: color-mix(in srgb, var(--gold-soft) 35%, transparent); }
+  .mini svg { width: 15px; height: 15px; flex: none; color: var(--gold); }
+  .iglink { align-self: center; display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; color: var(--ink-soft); text-decoration: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; }
+  .iglink b { color: var(--gold); font-weight: 700; }
+  .iglink svg { width: 15px; height: 15px; flex: none; color: var(--gold); }
 </style>
 </head>
 <body>
@@ -154,15 +161,13 @@
       <div class="qsrc" id="qsrc"></div>
     </div>
     <div class="note" id="note"></div>
-    <div class="row">
-      <button class="btn ghost" id="another">再送我一個</button>
-      <button class="btn" id="makecard">存成限動圖</button>
+    <button class="btn" id="makecard">存成限動圖</button>
+    <div class="minis">
+      <button class="mini" id="another"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>再送我一個</button>
+      <button class="mini" id="sharebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>分享給朋友</button>
+      <button class="mini" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重新測一次</button>
     </div>
-    <a class="btn igbtn" href="https://www.instagram.com/fgs_ig/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>想每天收到一句？追蹤 @fgs_ig</a>
-    <div class="row">
-      <button class="btn ghost" id="sharebtn">分享給朋友</button>
-      <button class="btn ghost" id="again">重新測一次</button>
-    </div>
+    <a class="iglink" href="https://www.instagram.com/fgs_ig/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>想每天收到一句？追蹤 <b>@fgs_ig</b></a>
   </section>
 
   <section id="share" class="screen">

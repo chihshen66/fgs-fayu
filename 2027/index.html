@@ -468,13 +468,14 @@ async function makeCard() {
 
   x.textAlign = "center";
   x.fillStyle = "#d9b26a";
-  x.font = '500 38px "Noto Sans TC", sans-serif';
-  x.fillText("你的 2027 關鍵字", W / 2, 330);
-  x.font = '700 64px "Noto Serif TC", serif';
+  x.font = '500 40px "Noto Sans TC", sans-serif';
+  x.fillText("你的 2027 關鍵字", W / 2, 300);
+  // 關鍵字放大：4 個字也放得下（最寬約 700px）
+  x.font = '700 136px "Noto Serif TC", serif';
   x.fillStyle = "#f3e7d3";
-  x.fillText(`「${q.k}」`, W / 2, 425);
+  x.fillText(`「${q.k}」`, W / 2, 480);
   x.strokeStyle = "rgba(217,178,106,.6)"; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(W / 2 - 70, 480); x.lineTo(W / 2 + 70, 480); x.stroke();
+  x.beginPath(); x.moveTo(W / 2 - 80, 560); x.lineTo(W / 2 + 80, 560); x.stroke();
 
   let size = 62;
   x.font = `700 ${size}px "Noto Serif TC", serif`;
@@ -510,9 +511,20 @@ async function makeCard() {
   x.fillText(src, ix + ic + gap, iy + 1);
   x.textAlign = "center"; x.textBaseline = "alphabetic";
 
-  x.fillStyle = "rgba(243,231,211,.75)";
+  // 底部帳號：IG 小圖示＋「佛光山 @fgs_ig」，整組置中
+  const acct = "佛光山 @fgs_ig", igS = 38, igGap = 14, igY = H - 230;
   x.font = '500 34px "Noto Sans TC", sans-serif';
-  x.fillText("佛光山 @fgs_ig", W / 2, H - 230);
+  const aw = x.measureText(acct).width, ax = W / 2 - (igS + igGap + aw) / 2;
+  x.save(); x.translate(ax, igY - igS / 2 - 11); x.scale(igS / 24, igS / 24);
+  x.strokeStyle = "rgba(243,231,211,.75)"; x.fillStyle = "rgba(243,231,211,.75)"; x.lineWidth = 2;
+  x.stroke(new Path2D("M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"));
+  x.beginPath(); x.arc(12, 12, 4, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.arc(17.5, 6.5, 1.2, 0, Math.PI * 2); x.fill();
+  x.restore();
+  x.fillStyle = "rgba(243,231,211,.75)";
+  x.textAlign = "left";
+  x.fillText(acct, ax + igS + igGap, igY);
+  x.textAlign = "center";
   $("cardimg").src = c.toDataURL("image/jpeg", 0.92);
   show("share");
 }

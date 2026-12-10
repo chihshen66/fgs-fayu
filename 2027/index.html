@@ -97,14 +97,13 @@
   .quote { padding: 34px 20px 24px; text-align: center; }
   .quote::before { content: ""; position: absolute; top: 18px; left: 50%; width: 36px; height: 2px; margin-left: -18px; background: var(--gold); opacity: .7; border-radius: 2px; }
   .qbody { font-size: clamp(17px, 5.2vw, 21px); line-height: 2; letter-spacing: .06em; font-weight: 700; padding: 6px 0 0; text-wrap: balance; }
-  .qby, .qsrc { text-align: center; }
-  .qby { margin-top: 18px; letter-spacing: .08em; }
+  .qsrc { text-align: center; }
   /* 每個以標點結尾的短句是一塊，只在短句之間換行，不把「黃金」切成兩行 */
   .qbody .ph { display: inline-block; white-space: nowrap; }
   .qbody.wrap .ph { white-space: normal; max-width: 100%; }
-  .qby { color: var(--gold); font-size: 15px; }
-  .qsrc { margin-top: 4px; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
-  .qsrc a { color: inherit; }
+  .qsrc { margin-top: 20px; }
+  .qsrc a { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 999px; font-size: clamp(10.5px, 3.2vw, 12.5px); line-height: 1.5; color: var(--ink-soft); text-decoration: none; white-space: nowrap; gap: 5px; }
+  .qsrc svg { width: 14px; height: 14px; flex: none; color: var(--gold); }
   .note { font-size: 14.5px; line-height: 1.8; color: var(--ink-soft); background: color-mix(in srgb, var(--gold-soft) 30%, transparent); border-radius: 14px; padding: 12px 14px; }
   .note b { color: var(--ink); font-weight: 700; white-space: nowrap; }
   .note .nph { display: inline-block; }
@@ -148,7 +147,6 @@
     <div class="rtitle serif" id="rtitle"></div>
     <div class="quote">
       <div class="qbody serif" id="qbody"></div>
-      <div class="qby">── 星雲大師</div>
       <div class="qsrc" id="qsrc"></div>
     </div>
     <div class="note" id="note"></div>
@@ -372,6 +370,9 @@ function finish() {
   show("result");
 }
 
+// 「《星雲日記4》p068 如何自處」→「《星雲日記4》p068〈如何自處〉」
+function fmtSrc(s) { return s.replace(/(生活應用篇|宗門思想篇) /, " ").replace(/ (\S+)$/, "〈$1〉"); }
+
 function renderResult() {
   const r = RESULTS[state], q = r.quotes[qi];
   $("rtitle").textContent = `「${q.k}」`;
@@ -379,7 +380,7 @@ function renderResult() {
   $("qbody").innerHTML = q.t.split("\n").map((line) =>
     phrases(line).map((p) => `<span class="ph">${p}</span>`).join("")).join("<br>");
   fitQuote();
-  $("qsrc").innerHTML = `出處：<a href="${q.u}" target="_blank" rel="noopener">${q.s}</a>`;
+  $("qsrc").innerHTML = `<a href="${q.u}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5Z"/><path d="M12 6v13"/></svg><span>星雲大師${fmtSrc(q.s)}</span></a>`;
   $("note").innerHTML = `<span class="nlabel">小編想說</span>` + q.n.match(/[^，。]+[，。]*/g).map((p) => `<span class="nph">${p}</span>`).join("");
 }
 
@@ -471,12 +472,28 @@ async function makeCard() {
   lines.forEach((l, i) => x.fillText(l, W / 2, top + i * lh));
 
   const after = top + lines.length * lh + 40;
-  x.fillStyle = "#d9b26a";
-  x.font = '500 40px "Noto Sans TC", sans-serif';
-  x.fillText("── 星雲大師", W / 2, after + 30);
-  x.fillStyle = "rgba(243,231,211,.6)";
-  x.font = '400 28px "Noto Sans TC", sans-serif';
-  x.fillText(q.s, W / 2, after + 85);
+  // 出處膠囊：書本圖示＋「星雲大師《書名》頁碼〈篇名〉」，和網頁一樣
+  const src = "星雲大師" + fmtSrc(q.s);
+  let fs = 30;
+  x.font = `500 ${fs}px "Noto Sans TC", sans-serif`;
+  while (x.measureText(src).width > 820 && fs > 22) { fs -= 1; x.font = `500 ${fs}px "Noto Sans TC", sans-serif`; }
+  const tw = x.measureText(src).width, ic = fs * 1.1, gap = 14, padX = 34, bh = fs * 2.2;
+  const bw = padX * 2 + ic + gap + tw, bx = W / 2 - bw / 2, by = after + 10, rr = bh / 2;
+  x.beginPath();
+  x.moveTo(bx + rr, by); x.lineTo(bx + bw - rr, by); x.arc(bx + bw - rr, by + rr, rr, -Math.PI / 2, Math.PI / 2);
+  x.lineTo(bx + rr, by + bh); x.arc(bx + rr, by + rr, rr, Math.PI / 2, Math.PI * 1.5); x.closePath();
+  x.strokeStyle = "rgba(217,178,106,.55)"; x.lineWidth = 2; x.stroke();
+  // 書本圖示
+  const ix = bx + padX, iy = by + bh / 2, s2 = ic / 24;
+  x.save(); x.translate(ix, iy - ic / 2); x.scale(s2, s2);
+  x.strokeStyle = "#d9b26a"; x.lineWidth = 1.8; x.lineJoin = "round";
+  x.stroke(new Path2D("M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5Z"));
+  x.stroke(new Path2D("M12 6v13"));
+  x.restore();
+  x.textAlign = "left"; x.textBaseline = "middle";
+  x.fillStyle = "rgba(243,231,211,.85)";
+  x.fillText(src, ix + ic + gap, iy + 1);
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
 
   x.fillStyle = "rgba(243,231,211,.75)";
   x.font = '500 34px "Noto Sans TC", sans-serif';

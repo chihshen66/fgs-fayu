@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>送給 2027 的自己</title>
+<meta name="description" content="回答 5 個小問題，看看你的 2027 關鍵字，收下一句陪你走進新年的話。">
+<meta property="og:title" content="2027 年，送給自己的一句話">
+<meta property="og:description" content="5 個小問題，看看你的 2027 關鍵字。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6efe3;
+    --bg-deep: #ecdfc8;
+    --card: #fffaf1;
+    --ink: #3b2b1f;
+    --ink-soft: #7a6553;
+    --gold: #b8873a;
+    --gold-soft: #e7cf9f;
+    --line: #e2d3b8;
+    --shadow: 0 10px 30px rgba(84, 58, 30, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1f1812; --bg-deep: #2a2018; --card: #2b2219; --ink: #f3e9d8;
+      --ink-soft: #c2ae95; --gold: #e0b465; --gold-soft: #5a4628; --line: #44372a;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1f1812; --bg-deep: #2a2018; --card: #2b2219; --ink: #f3e9d8;
+    --ink-soft: #c2ae95; --gold: #e0b465; --gold-soft: #5a4628; --line: #44372a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 80% at 50% 0%, var(--bg) 40%, var(--bg-deep) 100%) fixed;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 440px; min-height: 100svh; margin: 0 auto;
+    padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column;
+  }
+  .brand { font-size: 13px; letter-spacing: .12em; color: var(--gold); text-align: center; padding: 6px 0 18px; }
+  .screen { display: none; flex: 1; flex-direction: column; animation: fade .45s ease both; }
+  .screen.on { display: flex; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .serif { font-family: "Noto Serif TC", "PMingLiU", serif; }
+
+  /* 開場 */
+  #intro { justify-content: center; text-align: center; gap: 22px; }
+  .lotus { width: 64px; height: 64px; margin: 0 auto; color: var(--gold); }
+  #intro h1 { font-size: 30px; line-height: 1.45; font-weight: 700; }
+  #intro h1 em { font-style: normal; color: var(--gold); }
+  #intro p { color: var(--ink-soft); line-height: 1.8; font-size: 15px; }
+  .btn {
+    appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 17px;
+    padding: 15px 22px; border-radius: 999px; background: var(--ink); color: var(--card);
+    box-shadow: var(--shadow); transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; font-weight: 500; }
+
+  /* 題目 */
+  .progress { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 26px; }
+  .progress i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .4s ease; }
+  .qno { font-size: 13px; color: var(--gold); letter-spacing: .1em; margin-bottom: 8px; }
+  .qtext { font-size: 23px; line-height: 1.5; font-weight: 700; margin-bottom: 22px; }
+  .opts { display: flex; flex-direction: column; gap: 11px; }
+  .opt {
+    appearance: none; text-align: left; font: inherit; font-size: 16px; line-height: 1.5; color: var(--ink);
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    cursor: pointer; display: flex; gap: 12px; align-items: center; transition: border-color .15s, transform .15s;
+  }
+  .opt:active { transform: scale(.98); }
+  .opt.picked { border-color: var(--gold); background: color-mix(in srgb, var(--gold-soft) 45%, var(--card)); }
+  .opt .emo { font-size: 22px; width: 28px; text-align: center; flex: none; }
+  .back { margin-top: auto; padding-top: 22px; align-self: center; background: none; border: 0; color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; }
+
+  /* 結果 */
+  #result { gap: 16px; }
+  .tag { align-self: center; font-size: 13px; color: var(--gold); border: 1px solid var(--gold-soft); padding: 4px 12px; border-radius: 99px; }
+  .rtitle { text-align: center; font-size: 34px; font-weight: 700; letter-spacing: .06em; }
+  .rlead { text-align: center; color: var(--ink-soft); font-size: 15px; line-height: 1.8; text-wrap: balance; }
+  .qbody, .note, .qtext { text-wrap: pretty; }
+  .quote {
+    background: var(--card); border-radius: 22px; padding: 28px 22px 22px; box-shadow: var(--shadow);
+    border: 1px solid var(--line); position: relative;
+  }
+  .quote { padding: 34px 20px 24px; text-align: center; }
+  .quote::before { content: ""; position: absolute; top: 18px; left: 50%; width: 36px; height: 2px; margin-left: -18px; background: var(--gold); opacity: .7; border-radius: 2px; }
+  .qbody { font-size: clamp(17px, 5.2vw, 21px); line-height: 2; letter-spacing: .06em; font-weight: 700; padding: 6px 0 0; text-wrap: balance; }
+  .qby, .qsrc { text-align: center; }
+  .qby { margin-top: 18px; letter-spacing: .08em; }
+  /* 每個以標點結尾的短句是一塊，只在短句之間換行，不把「黃金」切成兩行 */
+  .qbody .ph { display: inline-block; white-space: nowrap; }
+  .qbody.wrap .ph { white-space: normal; max-width: 100%; }
+  .qby { color: var(--gold); font-size: 15px; }
+  .qsrc { margin-top: 4px; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+  .qsrc a { color: inherit; }
+  .note { font-size: 14.5px; line-height: 1.8; color: var(--ink-soft); background: color-mix(in srgb, var(--gold-soft) 30%, transparent); border-radius: 14px; padding: 12px 14px; }
+  .note b { color: var(--ink); font-weight: 700; }
+  .row { display: flex; gap: 10px; }
+  .row .btn { flex: 1; font-size: 15px; padding: 13px 10px; }
+  .follow { text-align: center; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+  .follow a { color: var(--gold); font-weight: 700; text-decoration: none; }
+
+  /* 分享圖 */
+  #share { gap: 14px; text-align: center; }
+  #share img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+  #share p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+  footer { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding-top: 18px; line-height: 1.7; }
+  body:has(#intro.on) .brand, body:has(#quiz.on) .brand, body:has(#intro.on) .f-src, body:has(#quiz.on) .f-src { display: none; }
+</style>
+</head>
+<body>
+<main>
+
+  <section id="intro" class="screen on">
+    <svg class="lotus" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 12c6 7 6 19 0 28-6-9-6-21 0-28Z"/><path d="M32 40c-4-9-12-14-21-13 1 9 9 15 21 13Z"/>
+      <path d="M32 40c4-9 12-14 21-13-1 9-9 15-21 13Z"/><path d="M14 46c10 3 26 3 36 0"/>
+    </svg>
+    <h1 class="serif"><em>2027</em> 年，<br>送給自己的一句話</h1>
+    <p>回答 5 個小問題<br>看看你的 2027 關鍵字</p>
+    <button class="btn" id="start">開始</button>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="qno" id="qno"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back">← 上一題</button>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="tag" id="rtag">你的 2027 關鍵字</div>
+    <div class="rtitle serif" id="rtitle"></div>
+    <div class="quote">
+      <div class="qbody serif" id="qbody"></div>
+      <div class="qby">── 星雲大師</div>
+      <div class="qsrc" id="qsrc"></div>
+    </div>
+    <div class="note" id="note"></div>
+    <div class="row">
+      <button class="btn ghost" id="another">再送我一個</button>
+      <button class="btn" id="makecard">存成限動圖</button>
+    </div>
+    <button class="btn ghost" id="again">重新測一次</button>
+    <div class="follow">每天一句法語陪你<br>追蹤 <a href="https://www.instagram.com/fgs_ig/" target="_blank" rel="noopener">@fgs_ig</a></div>
+  </section>
+
+  <section id="share" class="screen">
+    <img id="cardimg" alt="法語圖卡">
+    <p>長按圖片「儲存」，再分享到限動<br>記得標記 <b>@fgs_ig</b> 喔</p>
+    <button class="btn ghost" id="backresult">← 回到結果</button>
+  </section>
+
+  <footer><span class="f-src">法語出自《星雲大師全集》，點出處可看原文<br>佛光山寺 © </span>本測驗僅供自我覺察，不是占卜</footer>
+</main>
+
+<script>
+// 6 種狀態：每句都出自《星雲大師全集》，與 IG 已發布的法語相同（逐字核對過），note 是小編的話
+// 跨年版 7 種關鍵字：法語全部沿用原版（已逐字核對《星雲大師全集》），note 是小編的話
+// 跨年版：8 種類型 × 每類 3 句，每句一個 2027 關鍵字（k）。法語都逐字核對過《星雲大師全集》，n 是小編的話
+const RESULTS = {
+  slow: {
+    quotes: [
+      { k: "從容", t: "在忙碌的生活中，只要能將心靜下來（人忙心不忙），凡事皆能安然度過。",
+        s: "《星雲日記1》p318 創造全面的人生", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7825",
+        n: "2027 事情一樣會很多，記得<b>人忙心不忙</b>，一件一件來。" },
+      { k: "珍惜", t: "閒時要珍惜忙的一刻，忙時要珍惜閒的一刻。",
+        s: "《星雲日記3》p016 蓮花生長在汙泥中", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7924",
+        n: "新的一年，<b>有空檔就好好休息</b>，不用有罪惡感。" },
+      { k: "慢慢來", t: "人一生做事，辛苦不要緊，慢慢來不著急，只要不死，都有希望依願力去實現自己的理想。",
+        s: "《星雲日記4》p068 如何自處", u: "https://books.masterhsingyun.org/ArticleDetail/artcle8031",
+        n: "今年累壞了吧。明年<b>慢一點</b>也沒關係，理想不會跑掉。" },
+    ],
+  },
+  present: {
+    quotes: [
+      { k: "活在當下", t: "不為昨天困，昨天已過去；\n不被明天迷，明天尚未至。\n用心面對今天，天天都不困不迷。",
+        s: "《佛光菜根譚2》p004 十方圓滿‧義", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3453",
+        n: "2026 已經過去，2027 還沒到，<b>今天才是你的</b>。" },
+      { k: "安心", t: "無論多久以前訂下來的日程，總會到來；無論多苦多樂的事，也會過去。",
+        s: "《人間佛教語錄2》生活應用篇 生活觀", u: "https://books.masterhsingyun.org/ArticleDetail/artcle681",
+        n: "擔心的事會來，也<b>終究會過去</b>。到時候你會發現自己撐過來了。" },
+      { k: "把握", t: "聰明的人，不會緬懷過去，也不憧憬未來，而是及時把握現在，努力振作。",
+        s: "《人間佛教語錄2》生活應用篇 生活觀", u: "https://books.masterhsingyun.org/ArticleDetail/artcle681",
+        n: "與其煩惱明年，不如<b>把今天這一件事做好</b>。" },
+    ],
+  },
+  explore: {
+    quotes: [
+      { k: "嘗試", t: "生活原就是各種嘗試，人生要不斷開拓。",
+        s: "《星雲日記4》p068 如何自處", u: "https://books.masterhsingyun.org/ArticleDetail/artcle8031",
+        n: "2027 還沒想清楚也沒關係，<b>先試試看</b>，路是走出來的。" },
+      { k: "學習", t: "一個人只要有心、肯學習，環境並非絕對的因素。",
+        s: "《星雲日記3》p016 蓮花生長在汙泥中", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7924",
+        n: "條件不完美也能開始。新的一年，<b>有心、肯學</b>就是起點。" },
+      { k: "用心", t: "有心，即使十萬里路也不算遠；\n無心，即使近在隔鄰也走不到。",
+        s: "《佛光菜根譚2》p066 十方圓滿‧道", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3454",
+        n: "明年找一件<b>讓你願意用心的小事</b>，從那裡開始。" },
+    ],
+  },
+  letgo: {
+    quotes: [
+      { k: "放下", t: "受一點委屈沒有什麼了不起，不要在人我事務上鬥氣，要在學問道德上爭長短！",
+        s: "《星雲日記2》p174 日日觀音", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7855",
+        n: "今年受的委屈，<b>就留在今年</b>吧。把力氣留給讓自己變更好的事。" },
+      { k: "海闊天空", t: "人生不能只是往前直衝，有的時候退一步思量，往往能有海闊天空的視野。",
+        s: "《人間佛教語錄2》生活應用篇 生活觀", u: "https://books.masterhsingyun.org/ArticleDetail/artcle681",
+        n: "退一步，給自己一點空間，<b>眼前就寬了</b>。" },
+      { k: "體諒", t: "臨事肯替別人想，是第一等學問。",
+        s: "《星雲日記3》p312 依法不依人", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7931",
+        n: "試著想想對方的處境，<b>心裡的結</b>常常就鬆了一半。" },
+    ],
+  },
+  turn: {
+    quotes: [
+      { k: "快樂", t: "人是為了快樂才到人間來的，不是為了煩惱才來人間的。",
+        s: "《星雲日記4》p068 如何自處", u: "https://books.masterhsingyun.org/ArticleDetail/artcle8031",
+        n: "2027 你值得快樂。<b>先做一件讓自己開心的小事</b>吧。" },
+      { k: "堅持", t: "遇到瓶頸時要自我突破，沒有寒徹骨的歷練，哪有梅花的芬芳？",
+        s: "《星雲日記1》p280 安心立命", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7824",
+        n: "今年的冷，是<b>開花前的準備</b>。撐過來的你，比想像中堅強。" },
+      { k: "轉念", t: "為人處事在遇到困境、瓶頸時，要能如「水」：遇山水轉，遇石水轉，遇岸水轉，無論遇到誰，我轉！",
+        s: "《佛光菜根譚1》p216 三際融通‧行", u: "https://books.masterhsingyun.org/ArticleDetail/artcle1339",
+        n: "推不動的時候，<b>換個方向</b>也是一種前進。" },
+    ],
+  },
+  thanks: {
+    quotes: [
+      { k: "感恩", t: "知足如點金石，可使接觸的東西變黃金──幸福；\n感恩如仙女棒，可使所處的境界變淨土──快樂。",
+        s: "《佛光菜根譚2》p066 十方圓滿‧道", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3454",
+        n: "跨年前，跟今年陪你的人<b>說聲謝謝</b>，幸福會加倍。" },
+      { k: "微笑", t: "笑容，是世界上最美的色彩；\n幽默，是世界上最好的佐料。",
+        s: "《佛光菜根譚2》p004 十方圓滿‧義", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3453",
+        n: "把笑容帶進 2027，<b>你的好心情會傳染</b>給別人。" },
+      { k: "分享", t: "唯有分享快樂給人，唯有懂得報恩的人生，才是有意義、有價值的人生。",
+        s: "《人間佛教語錄2》生活應用篇 處世觀", u: "https://books.masterhsingyun.org/ArticleDetail/artcle684",
+        n: "新的一年，把好心情<b>分享給身邊的人</b>吧。" },
+    ],
+  },
+  go: {
+    quotes: [
+      { k: "出發", t: "人就怕不發心，一發心凡事可化渺小為偉大，化平庸為神奇。",
+        s: "《星雲日記4》p146 皆大歡喜", u: "https://books.masterhsingyun.org/ArticleDetail/artcle8042",
+        n: "新年新希望，<b>願意開始</b>就已經贏了一半。" },
+      { k: "突破", t: "在人生道路上，每個人都要創紀錄，只有在創紀錄中，才能不斷提升自我。",
+        s: "《星雲日記4》p068 如何自處", u: "https://books.masterhsingyun.org/ArticleDetail/artcle8031",
+        n: "不用跟別人比，<b>比 2026 的自己好一點</b>就是新紀錄。" },
+      { k: "許願", t: "願力有多堅，力量就有多強。",
+        s: "《人間佛教語錄3》宗門思想篇 薪火傳燈", u: "https://books.masterhsingyun.org/ArticleDetail/artcle727",
+        n: "把 2027 的目標寫下來、放在心上，<b>力量會自己長出來</b>。" },
+    ],
+  },
+  connect: {
+    quotes: [
+      { k: "結緣", t: "肯結緣才有人緣，有人緣做起事來助緣就多。",
+        s: "《星雲日記3》p266 不請之友", u: "https://books.masterhsingyun.org/ArticleDetail/artcle7930",
+        n: "2027 多跟人打聲招呼、<b>多幫一點小忙</b>，好人緣就是這樣來的。" },
+      { k: "包容", t: "包容是和平的基礎，也是快樂的源泉。",
+        s: "《佛光菜根譚2》p004 十方圓滿‧義", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3453",
+        n: "對身邊的人<b>多一點包容</b>，相處起來你也會輕鬆很多。" },
+      { k: "讚美", t: "不能讚美他人，便無法獲得別人的讚美。",
+        s: "《佛光菜根譚2》p004 十方圓滿‧義", u: "https://books.masterhsingyun.org/ArticleDetail/artcle3453",
+        n: "新的一年，<b>每天稱讚一個人</b>，好話會回到你身上。" },
+    ],
+  },
+};
+
+// 5 題；每個選項加分給一到兩種類型
+const QUESTIONS = [
+  { q: "回頭看 2026，你會怎麼形容？", o: [
+    ["🪫", "一路衝到沒電", { slow: 2 }],
+    ["🎢", "雲霄飛車，起起落落", { present: 1, turn: 1 }],
+    ["🧩", "還在拼，看不出全貌", { explore: 2 }],
+    ["🌧️", "有些事到現在還放不下", { letgo: 2 }],
+    ["👥", "忙著跟人相處，有好有壞", { connect: 1, letgo: 1 }],
+    ["🌻", "整體來說，挺好的", { thanks: 2 }],
+  ]},
+  { q: "2026 最讓你難忘的是？", o: [
+    ["💼", "忙到沒時間喘氣的那段日子", { slow: 2 }],
+    ["😣", "一件現在想起來還會氣的事", { letgo: 2 }],
+    ["💔", "一段很難熬的低潮", { turn: 2 }],
+    ["🤝", "跟某個人的關係，讓我想了很多", { connect: 2 }],
+    ["🙏", "身邊一直有人挺我", { thanks: 2 }],
+    ["🏆", "終於做到一件想做很久的事", { go: 2 }],
+  ]},
+  { q: "跨年夜，你想怎麼過？", o: [
+    ["🛌", "早早睡，睡飽最重要", { slow: 2 }],
+    ["🎆", "跟朋友一起倒數", { connect: 1, thanks: 1 }],
+    ["📝", "一個人靜靜寫下新年目標", { go: 2 }],
+    ["📱", "隨便啦，滑著手機就過了", { explore: 1, present: 1 }],
+    ["🏠", "回家陪家人吃飯", { thanks: 2 }],
+  ]},
+  { q: "想到 2027，你的第一個感覺是？", o: [
+    ["😰", "有點怕，不知道會怎樣", { present: 2 }],
+    ["🤷", "還沒想法，走一步算一步", { explore: 2 }],
+    ["😮‍💨", "希望比今年輕鬆一點", { slow: 1, turn: 1 }],
+    ["🫶", "希望多認識一些新朋友", { connect: 2 }],
+    ["🔥", "摩拳擦掌，等不及了", { go: 2 }],
+    ["🙂", "滿期待的，應該會更好", { thanks: 1, turn: 1 }],
+  ]},
+  { q: "最想帶進 2027 的一句話？", o: [
+    ["🍵", "「不用急，慢慢來」", { slow: 2 }],
+    ["🌤️", "「別擔心，會過去的」", { present: 2 }],
+    ["🧭", "「試試看，路是走出來的」", { explore: 2 }],
+    ["🍃", "「算了，放過自己吧」", { letgo: 2 }],
+    ["🔄", "「換個角度，海闊天空」", { turn: 2 }],
+    ["🤝", "「謝謝一路有你」", { thanks: 2 }],
+    ["✨", "「放手去做吧」", { go: 2 }],
+    ["🌱", "「多交朋友，路會更寬」", { connect: 2 }],
+  ]},
+];
+
+const $ = (id) => document.getElementById(id);
+let answers = [], step = 0, state = null, qi = 0, firstQi = 0;
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function renderQuestion() {
+  const item = QUESTIONS[step];
+  $("bar").style.width = `${(step / QUESTIONS.length) * 100}%`;
+  $("qno").textContent = `${step + 1} / ${QUESTIONS.length}`;
+  $("qtext").textContent = item.q;
+  $("opts").innerHTML = "";
+  item.o.forEach(([emo, text, score], i) => {
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[step] === i ? " picked" : "");
+    b.innerHTML = `<span class="emo">${emo}</span><span>${text}</span>`;
+    b.onclick = () => pick(i, b);
+    $("opts").appendChild(b);
+  });
+  $("back").style.visibility = step === 0 ? "hidden" : "visible";
+}
+
+function pick(i, el) {
+  answers[step] = i;
+  el.classList.add("picked");
+  setTimeout(() => {
+    if (step < QUESTIONS.length - 1) { step++; renderQuestion(); }
+    else finish();
+  }, 220);
+}
+
+function finish() {
+  $("bar").style.width = "100%";
+  const total = {};
+  answers.forEach((a, s) => Object.entries(QUESTIONS[s].o[a][2]).forEach(([k, v]) => (total[k] = (total[k] || 0) + v)));
+  const best = Math.max(...Object.values(total));
+  const tied = Object.keys(total).filter((k) => total[k] === best);
+  // 同分時看最後一題選了什麼（最能代表「現在想聽的話」）
+  const lastPick = Object.keys(QUESTIONS[QUESTIONS.length - 1].o[answers[4]][2])[0];
+  state = tied.includes(lastPick) ? lastPick : tied[Math.floor(Math.random() * tied.length)];
+  qi = firstQi = Math.floor(Math.random() * 3);
+  renderResult();
+  show("result");
+}
+
+function renderResult() {
+  const r = RESULTS[state], q = r.quotes[qi];
+  $("rtitle").textContent = `「${q.k}」`;
+  $("rtag").textContent = qi === firstQi ? "你的 2027 關鍵字" : "再送你一個";
+  $("qbody").innerHTML = q.t.split("\n").map((line) =>
+    phrases(line).map((p) => `<span class="ph">${p}</span>`).join("")).join("<br>");
+  fitQuote();
+  $("qsrc").innerHTML = `出處：<a href="${q.u}" target="_blank" rel="noopener">${q.s}</a>`;
+  $("note").innerHTML = `<b>小編想說：</b>${q.n}`;
+}
+
+// 最長的短句放不下一行時，把整句字級等比縮小（最小 15px）；還是放不下才允許短句內換行
+function fitQuote() {
+  const box = $("qbody");
+  box.classList.remove("wrap");
+  box.style.fontSize = "";
+  const phs = [...box.querySelectorAll(".ph")];
+  const widest = Math.max(...phs.map((p) => p.offsetWidth));
+  const room = box.clientWidth;
+  if (!room || widest <= room) return;
+  const size = parseFloat(getComputedStyle(box).fontSize) * room / widest * 0.98;
+  box.style.fontSize = `${Math.max(15, size)}px`;
+  if (size < 15) box.classList.add("wrap");
+}
+addEventListener("resize", () => { if ($("result").classList.contains("on")) fitQuote(); });
+
+// 把一行法語切成以標點結尾的短句（「知足如點金石，」「可使接觸的東西變黃金──幸福；」）
+function phrases(line) {
+  return line.match(/[^，。、；：！？]+[，。、；：！？」』）]*|[，。、；：！？]+/g) || [line];
+}
+
+// 一個短句本身太長時才逐字切，標點不放行首
+function charWrap(ctx, text, maxWidth) {
+  const out = [];
+  let line = "";
+  for (const ch of text) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      if ("，。、；：！？」）』".includes(ch)) { out.push(test); line = ""; continue; }
+      out.push(line); line = ch;
+    } else line = test;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+// 9:16 限動圖卡：用 canvas 畫，產生圖片讓使用者長按儲存（IG 內建瀏覽器常擋下載）
+// 換行規則和網頁相同：優先在短句之間換行
+function wrapLines(ctx, text, maxWidth) {
+  const lines = [];
+  text.split("\n").forEach((para) => {
+    let line = "";
+    for (const p of phrases(para)) {
+      if (ctx.measureText(line + p).width <= maxWidth) { line += p; continue; }
+      if (line) lines.push(line);
+      if (ctx.measureText(p).width <= maxWidth) { line = p; continue; }
+      const parts = charWrap(ctx, p, maxWidth);
+      line = parts.pop();
+      lines.push(...parts);
+    }
+    if (line) lines.push(line);
+  });
+  return lines;
+}
+
+async function makeCard() {
+  const r = RESULTS[state], q = r.quotes[qi];
+  await Promise.all([document.fonts.load('700 60px "Noto Serif TC"'), document.fonts.load('500 40px "Noto Sans TC"')]).catch(() => {});
+  const W = 1080, H = 1920, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#3d2e22"); g.addColorStop(1, "#1a130e");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const glow = x.createRadialGradient(W / 2, H * 0.45, 50, W / 2, H * 0.45, 700);
+  glow.addColorStop(0, "rgba(201,155,82,.28)"); glow.addColorStop(1, "rgba(201,155,82,0)");
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+
+  x.textAlign = "center";
+  x.fillStyle = "#d9b26a";
+  x.font = '500 38px "Noto Sans TC", sans-serif';
+  x.fillText("你的 2027 關鍵字", W / 2, 330);
+  x.font = '700 64px "Noto Serif TC", serif';
+  x.fillStyle = "#f3e7d3";
+  x.fillText(`「${q.k}」`, W / 2, 425);
+  x.strokeStyle = "rgba(217,178,106,.6)"; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(W / 2 - 70, 480); x.lineTo(W / 2 + 70, 480); x.stroke();
+
+  let size = 62;
+  x.font = `700 ${size}px "Noto Serif TC", serif`;
+  // 字級縮到最長的短句放得下一行、總行數不超過 8 行為止（和網頁一樣不切開短句）
+  const widest = () => Math.max(...q.t.split("\n").flatMap(phrases).map((p) => x.measureText(p).width));
+  let lines = wrapLines(x, q.t, 820);
+  while ((widest() > 820 || lines.length > 8) && size > 44) { size -= 2; x.font = `700 ${size}px "Noto Serif TC", serif`; lines = wrapLines(x, q.t, 820); }
+  const lh = size * 1.75, top = 960 - (lines.length * lh) / 2 + size * 0.4;
+  x.fillStyle = "#fbf3e4";
+  lines.forEach((l, i) => x.fillText(l, W / 2, top + i * lh));
+
+  const after = top + lines.length * lh + 40;
+  x.fillStyle = "#d9b26a";
+  x.font = '500 40px "Noto Sans TC", sans-serif';
+  x.fillText("── 星雲大師", W / 2, after + 30);
+  x.fillStyle = "rgba(243,231,211,.6)";
+  x.font = '400 28px "Noto Sans TC", sans-serif';
+  x.fillText(q.s, W / 2, after + 85);
+
+  x.fillStyle = "rgba(243,231,211,.75)";
+  x.font = '500 34px "Noto Sans TC", sans-serif';
+  x.fillText("佛光山 @fgs_ig", W / 2, H - 230);
+  $("cardimg").src = c.toDataURL("image/jpeg", 0.92);
+  show("share");
+}
+
+$("start").onclick = () => { answers = []; step = 0; renderQuestion(); show("quiz"); };
+$("back").onclick = () => { if (step > 0) { step--; renderQuestion(); } };
+$("another").onclick = () => { qi = (qi + 1) % 3; renderResult(); };
+$("again").onclick = () => show("intro");
+$("makecard").onclick = makeCard;
+$("backresult").onclick = () => show("result");
+</script>
+</body>
+</html>

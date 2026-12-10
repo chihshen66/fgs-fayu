@@ -106,7 +106,9 @@
   .qsrc { margin-top: 4px; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
   .qsrc a { color: inherit; }
   .note { font-size: 14.5px; line-height: 1.8; color: var(--ink-soft); background: color-mix(in srgb, var(--gold-soft) 30%, transparent); border-radius: 14px; padding: 12px 14px; }
-  .note b { color: var(--ink); font-weight: 700; }
+  .note b { color: var(--ink); font-weight: 700; white-space: nowrap; }
+  .note .nph { display: inline-block; }
+  .note .nlabel { display: block; font-size: 12.5px; letter-spacing: .08em; color: var(--gold); font-weight: 700; margin-bottom: 2px; }
   .row { display: flex; gap: 10px; }
   .row .btn { flex: 1; font-size: 15px; padding: 13px 10px; }
   .follow { text-align: center; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
@@ -367,7 +369,7 @@ function renderResult() {
     phrases(line).map((p) => `<span class="ph">${p}</span>`).join("")).join("<br>");
   fitQuote();
   $("qsrc").innerHTML = `出處：<a href="${q.u}" target="_blank" rel="noopener">${q.s}</a>`;
-  $("note").innerHTML = `<b>小編想說：</b>${q.n}`;
+  $("note").innerHTML = `<span class="nlabel">小編想說</span>` + q.n.match(/[^，。]+[，。]*/g).map((p) => `<span class="nph">${p}</span>`).join("");
 }
 
 // 最長的短句放不下一行時，把整句字級等比縮小（最小 15px）；還是放不下才允許短句內換行
